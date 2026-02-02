@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Pinky 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  background: rgba(255,255,255,0.92);
+  padding: 50px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: fadeIn 1.5s ease;
+  max-width: 90%;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  color: #d63384;
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #555;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.yes-button {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  box-shadow: 0 8px 20px rgba(255,120,160,0.5);
+}
+
+.no-button {
+  background: #adb5bd;
+  color: white;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+}
+
+/* Hidden music iframe */
+.music {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Love letter */
+.letter {
+  max-width: 600px;
+  background: rgba(255,255,255,0.95);
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: fadeIn 1.5s ease;
+}
+
+.letter h2 {
+  color: #d63384;
+  margin-bottom: 20px;
+}
+
+.letter p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Hidden autoplay music (Diet Mountain Dew – Lana Del Rey) -->
+<div class="music">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/Bag1gUxuU0g?autoplay=1&controls=0&loop=1&playlist=Bag1gUxuU0g&mute=0"
+    frameborder="0"
+    allow="autoplay">
+  </iframe>
+</div>
+
+<div class="container" id="main">
+  <h1>Pinky 💕</h1>
+  <p>There’s something I’ve been meaning to ask you…</p>
+  <h1>Will you be my girlfriend? 💖</h1>
+
+  <div class="buttons">
+    <button class="yes-button" onclick="handleYesClick()">YES 💕</button>
+    <button class="no-button" onclick="handleNoClick()">NO 🙈</button>
+  </div>
+</div>
+
+<script>
+let messageIndex = 0;
+
+const messages = [
+  "Think again 🥺",
+  "Please, Pinky 💕",
+  "My heart chose you ❤️",
+  "You make my world softer 🌸",
+  "I promise to care for you 💫",
+  "Life feels right with you 💖",
+  "Just imagine us together 🌙",
+  "You’re my favorite feeling 😌",
+  "I’ll wait for you 💞",
+  "Destiny feels close ✨",
+  "You matter to me deeply 💗",
+  "Almost there 😭",
+  "My heart is nervous 💓",
+  "Last try… 🥹"
+];
+
+function handleNoClick() {
+  const noBtn = document.querySelector('.no-button');
+  const yesBtn = document.querySelector('.yes-button');
+
+  noBtn.textContent = messages[messageIndex];
+  messageIndex = (messageIndex + 1) % messages.length;
+
+  const size = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+  yesBtn.style.fontSize = (size * 1.35) + "px";
+}
+
+function handleYesClick() {
+  document.body.innerHTML = `
+    <div class="letter">
+      <h2>Dear Pinky ❤️</h2>
+      <p>
+        I didn’t plan this moment… but my heart did.<br><br>
+        You came into my life quietly and somehow changed everything.
+        The way you smile, the way you exist — it feels like home.
+        <br><br>
+        I don’t promise perfection, but I promise honesty, care,
+        laughter, and choosing you every single day.
+        <br><br>
+        This is me, choosing you — without hesitation.
+        <br><br>
+        Yours,<br>
+        ❤️
+      </p>
+    </div>
+  `;
+
+  startHearts();
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 350);
+}
+</script>
+
+</body>
+</html>
